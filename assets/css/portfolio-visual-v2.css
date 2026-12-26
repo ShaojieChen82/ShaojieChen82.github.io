@@ -433,7 +433,6 @@ body[data-page="home"] .evidence-gallery:has(> .media-card:nth-child(5):last-chi
 .gallery-e200 > .media-card:nth-child(2) img,
 .gallery-interface img,
 .gallery-controls img[src*="PCB"],
-.gallery-controls img[src*="testing%20ios%20app"],
 .gallery-daq img[src*="DIY_SignalAmplifier"] {
   object-fit: contain !important;
   padding: 12px;

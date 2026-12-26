@@ -3,11 +3,32 @@ window.MS_CONTENT = {
   "projects": [
     {
       "id": "c7-aero",
-      "eyebrow": "01 · BUILD · MECHANICAL DESIGN · FABRICATION",
+      "eyebrow": "01 · BUILD · ACTIVE AERODYNAMICS",
+      "study": "aero-lab",
+      "results": [
+        [
+          "5,266",
+          "N",
+          "Peak downforce",
+          "#aero-lab"
+        ],
+        [
+          "37.0",
+          "pp",
+          "Range of front aero share",
+          "#aero-lab"
+        ],
+        [
+          "1.82",
+          "s",
+          "Best modeled lap gain",
+          "#lap-lab"
+        ]
+      ],
       "title": "C7 Active Aero",
       "shortTitle": "C7 Active Aero",
-      "intro": "Composite aero & fabrication · Servo speed / torque evaluation",
-      "stage": "Built hardware · Servo bench + road evaluation",
+      "intro": "Active splitter & rear wing · Full-car CFD",
+      "stage": "Built prototypes · Simulated aero loads",
       "meta": "CAD + Composites + Fabrication + Actuation",
       "feature": {
         "type": "image",
@@ -18,6 +39,18 @@ window.MS_CONTENT = {
         "caption": "Installed C7 active-aero hardware."
       },
       "support": [
+        {
+          "type": "video",
+          "src": "assets/img/motorsport/aero/load-comparison.mp4",
+          "poster": "assets/img/motorsport/aero/load-poster.webp",
+          "caption": "Front aero at a fixed rear setting. Three CFD solutions show how load shifts between axles."
+        },
+        {
+          "type": "video",
+          "src": "assets/img/motorsport/selected/servo-response.web.mp4",
+          "poster": "assets/img/motorsport/selected/servo-response-poster.webp",
+          "caption": "Active rear wing · Bench test of a faster servo. Road tests exposed insufficient holding torque."
+        },
         {
           "type": "collage",
           "src": "assets/img/motorsport/galleries/carbon cloth wrapping the 3d printing core prep 3.webp",
@@ -72,53 +105,47 @@ window.MS_CONTENT = {
         },
         {
           "type": "collage",
-          "src": "assets/img/motorsport/galleries/finish cutting the front splitter.webp",
-          "caption": "Front-splitter fabrication and vehicle fitment.",
-          "description": "Front-splitter fabrication and vehicle fitment.",
+          "src": "assets/img/motorsport/galleries/fitting the real aluminum bracket and wing 1.webp",
+          "caption": "Test fitting the rear wing and aluminum mounts.",
+          "description": "Test fitting the rear wing and aluminum mounts.",
           "layout": "pair",
           "panels": [
             {
               "type": "image",
-              "src": "assets/img/motorsport/galleries/finish cutting the front splitter.webp",
-              "small": "assets/img/motorsport/galleries/finish cutting the front splitter.webp",
-              "width": 1600,
-              "smallWidth": 1600,
-              "caption": "Front splitter after cutting.",
-              "description": "Front splitter after cutting.",
+              "src": "assets/img/motorsport/galleries/fitting the real aluminum bracket and wing 1.webp",
+              "small": "assets/img/motorsport/galleries/fitting the real aluminum bracket and wing 1-960.webp",
+              "width": 1920,
+              "smallWidth": 960,
+              "caption": "Checking rear-wing alignment.",
+              "description": "Checking rear-wing alignment.",
               "focus": ""
             },
             {
               "type": "image",
-              "src": "assets/img/motorsport/galleries/installing the front splitter 2.webp",
-              "small": "assets/img/motorsport/galleries/installing the front splitter 2.webp",
-              "width": 1600,
-              "smallWidth": 1600,
-              "caption": "Front splitter installation and vehicle packaging.",
-              "description": "Front splitter installation and vehicle packaging.",
+              "src": "assets/img/motorsport/galleries/fitting the real aluminum bracket and wing 2.webp",
+              "small": "assets/img/motorsport/galleries/fitting the real aluminum bracket and wing 2-960.webp",
+              "width": 1920,
+              "smallWidth": 960,
+              "caption": "Aluminum rear mounts during the test fit.",
+              "description": "Aluminum rear mounts during the test fit.",
               "focus": ""
             }
           ]
-        },
-        {
-          "type": "video",
-          "src": "assets/img/motorsport/selected/servo-response.web.mp4",
-          "poster": "assets/img/motorsport/selected/servo-response-poster.webp",
-          "caption": "Servo actuation experiment — stationary response test; road testing exposed inadequate holding torque."
         }
       ],
       "story": [
         {
           "label": "My work",
           "items": [
-            "CAD packaging, CFD and bracket FEA studies for the C7 aero system.",
-            "Prototyped and fabricated carbon-composite aero and aluminum hardware.",
-            "Bench-tested a faster servo alternative to linear actuators."
+            "I built an active front splitter, a carbon-composite rear wing and aluminum mounts.",
+            "I modeled the splitter and rear flap independently to move downforce between the axles.",
+            "At 180 km/h, seven CFD cases span 2.70 to 5.27 kN of downforce and a 34.2% to 71.2% front share."
           ]
         },
         {
-          "label": "Validation",
+          "label": "From the car to the model",
           "items": [
-            "Road tests exposed insufficient holding torque and no self-locking."
+            "I tested the hardware on the bench and road, then used four GingerMan laps to study how the next configuration could change braking and corner speeds."
           ]
         }
       ],
@@ -128,6 +155,18 @@ window.MS_CONTENT = {
           "assets/img/motorsport/galleries/active-aero-install-960.webp",
           "Installed C7 active-aero hardware.",
           ""
+        ],
+        [
+          "video",
+          "assets/img/motorsport/aero/load-comparison.mp4",
+          "Front aero at a fixed rear setting. Three CFD solutions show how load shifts between axles.",
+          "assets/img/motorsport/aero/load-poster.webp"
+        ],
+        [
+          "video",
+          "assets/img/motorsport/selected/servo-response.web.mp4",
+          "Active rear wing · Bench test of a faster servo. Road tests exposed insufficient holding torque.",
+          "assets/img/motorsport/selected/servo-response-poster.webp"
         ],
         [
           "collage",
@@ -195,49 +234,43 @@ window.MS_CONTENT = {
         ],
         [
           "collage",
-          "assets/img/motorsport/galleries/finish cutting the front splitter.webp",
-          "Front-splitter fabrication and vehicle fitment.",
+          "assets/img/motorsport/galleries/fitting the real aluminum bracket and wing 1.webp",
+          "Test fitting the rear wing and aluminum mounts.",
           "",
           {
             "type": "collage",
-            "src": "assets/img/motorsport/galleries/finish cutting the front splitter.webp",
-            "caption": "Front-splitter fabrication and vehicle fitment.",
-            "description": "Front-splitter fabrication and vehicle fitment.",
+            "src": "assets/img/motorsport/galleries/fitting the real aluminum bracket and wing 1.webp",
+            "caption": "Test fitting the rear wing and aluminum mounts.",
+            "description": "Test fitting the rear wing and aluminum mounts.",
             "layout": "pair",
             "panels": [
               {
                 "type": "image",
-                "src": "assets/img/motorsport/galleries/finish cutting the front splitter.webp",
-                "small": "assets/img/motorsport/galleries/finish cutting the front splitter.webp",
-                "width": 1600,
-                "smallWidth": 1600,
-                "caption": "Front splitter after cutting.",
-                "description": "Front splitter after cutting.",
+                "src": "assets/img/motorsport/galleries/fitting the real aluminum bracket and wing 1.webp",
+                "small": "assets/img/motorsport/galleries/fitting the real aluminum bracket and wing 1-960.webp",
+                "width": 1920,
+                "smallWidth": 960,
+                "caption": "Checking rear-wing alignment.",
+                "description": "Checking rear-wing alignment.",
                 "focus": ""
               },
               {
                 "type": "image",
-                "src": "assets/img/motorsport/galleries/installing the front splitter 2.webp",
-                "small": "assets/img/motorsport/galleries/installing the front splitter 2.webp",
-                "width": 1600,
-                "smallWidth": 1600,
-                "caption": "Front splitter installation and vehicle packaging.",
-                "description": "Front splitter installation and vehicle packaging.",
+                "src": "assets/img/motorsport/galleries/fitting the real aluminum bracket and wing 2.webp",
+                "small": "assets/img/motorsport/galleries/fitting the real aluminum bracket and wing 2-960.webp",
+                "width": 1920,
+                "smallWidth": 960,
+                "caption": "Aluminum rear mounts during the test fit.",
+                "description": "Aluminum rear mounts during the test fit.",
                 "focus": ""
               }
             ]
           }
-        ],
-        [
-          "video",
-          "assets/img/motorsport/selected/servo-response.web.mp4",
-          "Servo actuation experiment — stationary response test; road testing exposed inadequate holding torque.",
-          "assets/img/motorsport/selected/servo-response-poster.webp"
         ]
       ],
       "highlights": [
-        "Composite aero & fabrication",
-        "Servo speed / torque evaluation"
+        "Active splitter & rear wing",
+        "3D CFD · 2.70–5.27 kN at 180 km/h"
       ],
       "analysis": [
         {
@@ -247,8 +280,8 @@ window.MS_CONTENT = {
           "layout": "cad-fea",
           "src": "assets/img/motorsport/analysis/rear-cad.png",
           "small": "assets/img/motorsport/analysis/rear-cad-800.webp",
-          "title": "CAD packaging & bracket FEA",
-          "caption": "Vehicle interfaces, aero geometry and structural checks.",
+          "title": "Aero packaging & bracket FEA",
+          "caption": "Rear mounting CAD, simplified front outline and structural checks.",
           "panels": [
             {
               "type": "image",
@@ -262,13 +295,13 @@ window.MS_CONTENT = {
             },
             {
               "type": "image",
-              "src": "assets/img/motorsport/analysis/front-cad.png",
-              "small": "assets/img/motorsport/analysis/front-cad-800.webp",
-              "width": 1650,
-              "height": 1002,
-              "smallWidth": 800,
-              "label": "Front-aero CAD",
-              "caption": "Front-aero packaging CAD"
+              "src": "assets/img/motorsport/aero/front-outline.webp",
+              "small": "assets/img/motorsport/aero/front-outline.webp",
+              "width": 1440,
+              "height": 810,
+              "smallWidth": 1440,
+              "label": "Front outline",
+              "caption": "Simplified exterior for display only"
             },
             {
               "type": "image",
@@ -324,13 +357,13 @@ window.MS_CONTENT = {
             },
             {
               "type": "image",
-              "src": "assets/img/motorsport/analysis/full-car-flow.png",
-              "small": "assets/img/motorsport/analysis/full-car-flow-800.webp",
-              "width": 1676,
-              "height": 725,
-              "smallWidth": 800,
+              "src": "assets/img/motorsport/aero/vehicle-field.webp",
+              "small": "assets/img/motorsport/aero/vehicle-field.webp",
+              "width": 1440,
+              "height": 810,
+              "smallWidth": 1440,
               "label": "Full-car flow",
-              "caption": "Full-car flow visualization"
+              "caption": "CFD with the front geometry simplified and local flow omitted"
             }
           ]
         }
@@ -400,14 +433,6 @@ window.MS_CONTENT = {
           "smallWidth": 800,
           "caption": "Hands-on assembly of my V2 active-aero controller prototype.",
           "fit": "cover"
-        },
-        {
-          "type": "image",
-          "src": "assets/img/motorsport/galleries/testing ios app.webp",
-          "small": "assets/img/motorsport/galleries/testing ios app-960.webp",
-          "width": 2048,
-          "smallWidth": 720,
-          "caption": "Native iOS active-aero interface development."
         }
       ],
       "story": [
@@ -416,7 +441,8 @@ window.MS_CONTENT = {
           "items": [
             "Designed the PCB; hand-soldered, integrated and debugged the prototype.",
             "Connected ESP32 / MCP2515 CAN to driver and vehicle inputs.",
-            "Implemented position feedback, watchdog and STOP priority."
+            "Implemented position feedback, watchdog and STOP priority.",
+            "Specified the iOS interface for active aero and sensor monitoring."
           ]
         },
         {
@@ -477,12 +503,6 @@ window.MS_CONTENT = {
           "assets/img/motorsport/selected/hands-on-assembly-800.webp",
           "Hands-on assembly of my V2 active-aero controller prototype.",
           ""
-        ],
-        [
-          "image",
-          "assets/img/motorsport/galleries/testing ios app-960.webp",
-          "Native iOS active-aero interface development.",
-          ""
         ]
       ],
       "highlights": [
@@ -508,14 +528,6 @@ window.MS_CONTENT = {
         "smallWidth": 720
       },
       "support": [
-        {
-          "type": "image",
-          "src": "assets/img/motorsport/galleries/testing the ios app with real camera feed.webp",
-          "small": "assets/img/motorsport/galleries/testing the ios app with real camera feed-960.webp",
-          "width": 1440,
-          "smallWidth": 720,
-          "caption": "iPad sensing HMI prototype — visible-camera and infrared displays during bench development."
-        },
         {
           "type": "video",
           "src": "assets/img/motorsport/galleries/testing thermal camera with web interface.web.mp4",
@@ -553,12 +565,6 @@ window.MS_CONTENT = {
           "assets/img/motorsport/selected/thermal-hmi-poster.webp"
         ],
         [
-          "image",
-          "assets/img/motorsport/galleries/testing the ios app with real camera feed-960.webp",
-          "iPad sensing HMI prototype — visible-camera and infrared displays during bench development.",
-          ""
-        ],
-        [
           "video",
           "assets/img/motorsport/galleries/testing thermal camera with web interface.web.mp4",
           "Live infrared web-viewer — hand-temperature response during a bench test.",
@@ -578,11 +584,12 @@ window.MS_CONTENT = {
     },
     {
       "id": "track-data",
+      "study": "lap-lab",
       "eyebrow": "04 · VALIDATE · TRACK DEVELOPMENT · ITERATION",
       "title": "Track Validation",
       "shortTitle": "Track Validation",
-      "intro": "V1 active aero track tested · PDR / Pi Toolbox review",
-      "stage": "V1 active aero · Track tested",
+      "intro": "Track testing · Video and lap simulation",
+      "stage": "V1 track tested · New configuration simulated",
       "meta": "Gingerman + Grattan + Data + Iteration",
       "feature": {
         "type": "image",
@@ -681,13 +688,13 @@ window.MS_CONTENT = {
           "items": [
             "Tested the C7 at Gingerman and Grattan; reviewed PDR / Pi Toolbox data.",
             "Investigated aero balance, ride-height sensitivity and understeer.",
-            "Performed trackside troubleshooting, repairs and setup checks."
+            "Reconstructed four GingerMan laps from onboard footage and track data to compare active aero strategies."
           ]
         },
         {
           "label": "Validation",
           "items": [
-            "V1 active aero: track-tested. V2 controller: bench + road only."
+            "V1 ran on track. I tested the V2 controller on the bench and road. The projected gains in the lap replay come from simulation."
           ]
         }
       ],
@@ -794,20 +801,11 @@ window.MS_CONTENT = {
       ],
       "highlights": [
         "V1 active aero track tested",
-        "PDR / Pi Toolbox review"
+        "Four GingerMan laps · Interactive replay"
       ]
     }
   ],
-  "archiveExtra": [
-    {
-      "type": "image",
-      "src": "assets/img/motorsport/galleries/testing the ios app with real camera feed.webp",
-      "small": "assets/img/motorsport/galleries/testing the ios app with real camera feed-960.webp",
-      "width": 1440,
-      "smallWidth": 720,
-      "caption": "iPad sensing HMI prototype — visible-camera and infrared displays during bench development."
-    }
-  ],
+  "archiveExtra": [],
   "archiveAdditions": {
     "archiveAero": [
       "assets/img/motorsport/selected/servo-linkage.webp",
@@ -822,8 +820,7 @@ window.MS_CONTENT = {
     "archiveSensors": [
       "assets/img/motorsport/galleries/testing thermal camera with esp32p4.web.mp4",
       "assets/img/motorsport/galleries/testing thermal camera with web interface.web.mp4",
-      "assets/img/motorsport/selected/thermal-hmi-bench.web.mp4",
-      "assets/img/motorsport/galleries/testing the ios app with real camera feed.webp"
+      "assets/img/motorsport/selected/thermal-hmi-bench.web.mp4"
     ]
   }
 };

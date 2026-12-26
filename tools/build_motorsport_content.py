@@ -34,10 +34,19 @@ def block(b):
 
 def case(p):
     analysis = ''
+    if p.get('results'):
+        metrics = ''.join(
+            f'<a href="{E(target)}"><strong>{E(value)} <small>{E(unit)}</small></strong><span>{E(label)}</span></a>'
+            for value, unit, label, target in p['results'])
+        analysis += (f'<div class="race-results"><div>{metrics}</div>'
+                     '<p>Steady CFD at 180 km/h, zero yaw. Front share spans 34.2% to 71.2%. '
+                     'Lap gain assumes revised braking and corner speeds at GingerMan.</p></div>')
     if p.get('analysis'):
-        analysis = ('<section class="ms-analysis-section" aria-label="Design and analysis">'
+        analysis += ('<section class="ms-analysis-section" aria-label="Design and analysis">'
                     '<h3 class="ms-analysis-heading">Design &amp; analysis</h3>'
                     '<div class="ms-analysis-grid">' + ''.join(figure(m) for m in p['analysis']) + '</div></section>')
+    if p['id'] == 'c7-aero':
+        analysis += '<h3 class="ms-hardware-heading">Front load comparison and rear wing tests</h3>'
     return f'''    <section class="section ms-study mode-section" data-mode-section="motorsport" id="{p['id']}" aria-labelledby="{p['id']}-title">
       <div class="ms-case-row">
         <div class="ms-story-copy"><p class="eyebrow">{E(p['eyebrow'])}</p><h2 id="{p['id']}-title">{E(p['title'])}</h2><p class="ms-stage">{E(p['stage'])}</p>{''.join(block(b) for b in p['story'])}</div>
@@ -49,23 +58,17 @@ def case(p):
 '''
 
 
-def overview():
-    cards=[]
-    for p in DATA['projects']:
-        m=p['feature']
-        cards.append(f'''        <a class="project-card home-project-link visual-project-card" href="#{p['id']}"><div class="project-cover project-cover-contain"><img loading="lazy" src="{E(m['small'])}" alt="{E(m['caption'])}"{presentation_attributes(m)} /></div><div class="project-card-copy"><div class="project-index">{E(p['eyebrow'].split(' · ')[0])} · {E(p['eyebrow'].split(' · ')[1])}</div><h3>{E(p['shortTitle'])}</h3><ul class="project-highlights">{''.join(f"<li>{E(item)}</li>" for item in p["highlights"])}</ul></div></a>''')
-    return '''    <section class="section home-showcase mode-section" data-mode-section="motorsport" id="motorsport-projects">
-      <div class="section-heading split-heading"><div><p class="eyebrow">Motorsport / Vehicle Systems Engineering</p><h2>Personal Projects</h2></div><a class="text-link" href="#c7-aero">Explore selected case studies ↓</a></div>
-      <div class="project-grid visual-project-grid motorsport-project-grid">
-'''+'\n'.join(cards)+'''
-      </div>
-    </section>'''
+def studies():
+    panels = [f'<c7-study id="{E(p["study"])}" data-study="{E(p["study"])}"></c7-study>'
+              for p in DATA['projects'] if p.get('study')]
+    return ('    <section class="race-labs mode-section" data-mode-section="motorsport" '
+            'id="motorsport-projects" aria-label="Interactive aerodynamics and lap studies">\n      '
+            + '\n      '.join(panels) + '\n    </section>\n')
 
 
 def outputs():
     index=(ROOT/'index.html').read_text()
-    index=re.sub(r'[ \t]*<section class="section home-showcase mode-section" data-mode-section="motorsport" id="motorsport-projects">.*?</section>',overview(),index,count=1,flags=re.S)
-    stories='\n'.join(case(p) for p in DATA['projects'])
+    stories=studies()+'\n'.join(case(p) for p in DATA['projects'])
     stories=re.sub(r'(?m)^[ \t]+$', '', stories)
     stories+='''    <section class="ms-next-step mode-section" data-mode-section="motorsport" aria-label="Continue the conversation about vehicle engineering"><div><p class="eyebrow">Continue the conversation</p><h2>Connect this work to your engineering team.</h2></div><div class="ms-next-actions"><a class="button primary" href="contact.html?mode=motorsport#resumes">View Motorsport resume</a><a class="button secondary" href="contact.html?mode=motorsport">Get in touch</a></div></section>
 '''

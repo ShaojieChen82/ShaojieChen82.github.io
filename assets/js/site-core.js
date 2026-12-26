@@ -55,7 +55,6 @@ const AERO_MEDIA = [
   "assets/img/motorsport/galleries/clear coating the wing 1.webp",
   "assets/img/motorsport/galleries/clear coating the wing 2.webp",
   "assets/img/motorsport/galleries/DSC_1292.webp",
-  "assets/img/motorsport/galleries/finish cutting the front splitter.webp",
   "assets/img/motorsport/galleries/fitting the 3d printed plastic wing bracket + aluminum post + wing on car 2.webp",
   "assets/img/motorsport/galleries/fitting the 3d printed plastic wing bracket + wing on car 1.webp",
   "assets/img/motorsport/galleries/fitting the 3d printed plastic wing bracket + wing on car 2.webp",
@@ -67,32 +66,19 @@ const AERO_MEDIA = [
   "assets/img/motorsport/galleries/fitting the 3d printed plastic wing bracket on car 4.webp",
   "assets/img/motorsport/galleries/fitting the real aluminum bracket and wing 1.webp",
   "assets/img/motorsport/galleries/fitting the real aluminum bracket and wing 2.webp",
-  "assets/img/motorsport/galleries/installing the front splitter 1.webp",
-  "assets/img/motorsport/galleries/installing the front splitter 2.webp",
-  "assets/img/motorsport/galleries/installing the front splitter 3.webp",
-  "assets/img/motorsport/galleries/installing the front splitter 4.webp",
-  "assets/img/motorsport/galleries/installing the front splitter 5.webp",
-  "assets/img/motorsport/galleries/installing the front splitter 6.webp",
   "assets/img/motorsport/galleries/mating the 3d printed wing core 1.webp",
   "assets/img/motorsport/galleries/mating the 3d printed wing core 2.webp",
   "assets/img/motorsport/galleries/mating the 3d printed wing.webp",
   "assets/img/motorsport/galleries/mating the 3d printing core prep 1.webp",
   "assets/img/motorsport/galleries/mating the 3d printing core prep 2.webp",
   "assets/img/motorsport/galleries/me standing on my active wing (showing wing strength).webp",
-  "assets/img/motorsport/galleries/Me Standing on the Front Splitter 1.webp",
-  "assets/img/motorsport/galleries/Me Standing on the Front Splitter 2.webp",
-  "assets/img/motorsport/galleries/painting the wood splitter.webp",
   "assets/img/motorsport/galleries/prototype demo in car meet 2.webp",
   "assets/img/motorsport/galleries/prototype demo in car meet 3.webp",
   "assets/img/motorsport/galleries/prototype demo in car meet 4.webp",
   "assets/img/motorsport/galleries/prototype demo in car meet 5.webp",
   "assets/img/motorsport/galleries/prototype demo in car meet.webp",
   "assets/img/motorsport/galleries/prototype of active wing carbon fiber wing + aluminum post + plastic braket.webp",
-  "assets/img/motorsport/galleries/showing the front splitter ramp High df vs low drag.webp",
   "assets/img/motorsport/galleries/vaccum bag carbonfiber wing.webp",
-  "assets/img/motorsport/galleries/testing front ramp while front bumper disassembled.web.mp4",
-  "assets/img/motorsport/galleries/testing front ramp while front bumper disassembled (underneath car).web.mp4",
-  "assets/img/motorsport/galleries/using high pressure water to test the aerodynamics of the front ramp 1.web.mp4",
   "assets/img/motorsport/galleries/waterjet aluminum bracket and post 1.web.mp4",
   "assets/img/motorsport/galleries/waterjet aluminum bracket and post 2.web.mp4",
 ];
@@ -101,12 +87,10 @@ const CONTROL_MEDIA = [
   "assets/img/motorsport/galleries/PCB 2d screenshot.webp",
   "assets/img/motorsport/galleries/PCB 3d screenshot back.webp",
   "assets/img/motorsport/galleries/PCB 3d screenshot.webp",
-  "assets/img/motorsport/galleries/testing ios app.webp",
 ];
 
 const TRACK_MEDIA = [
   "assets/img/motorsport/galleries/C7 before track 1.webp",
-  "assets/img/motorsport/galleries/C7 before track 2.webp",
   "assets/img/motorsport/galleries/c7-track 1.webp",
   "assets/img/motorsport/galleries/c7-track 2.webp",
   "assets/img/motorsport/galleries/c7-track 3.webp",
@@ -123,7 +107,6 @@ const TRACK_MEDIA = [
 ];
 
 const SENSOR_MEDIA = [
-  "assets/img/motorsport/galleries/testing the ios app with real camera feed.webp",
   "assets/img/motorsport/galleries/testing thermal camera with esp32p4.web.mp4",
   "assets/img/motorsport/galleries/testing thermal camera with web interface.web.mp4",
 ];
@@ -137,14 +120,10 @@ const MEDIA_GROUPS = {
   professionalFleet: ["assets/img/professional/Websupervisor.webp"],
   c7Aero: [
     "assets/img/motorsport/galleries/active-aero-install.webp",
-    "assets/img/motorsport/galleries/Me Standing on the Front Splitter 1.webp",
-    "assets/img/motorsport/galleries/showing the front splitter ramp High df vs low drag.webp",
     "assets/img/motorsport/galleries/waterjet aluminum bracket and post 1.web.mp4",
-    "assets/img/motorsport/galleries/using high pressure water to test the aerodynamics of the front ramp 1.web.mp4",
   ],
   canControls: [
     "assets/img/motorsport/galleries/PCB 3d screenshot.webp",
-    "assets/img/motorsport/galleries/testing ios app.webp",
   ],
   trackData: [
     "assets/img/motorsport/galleries/c7-track 1.webp",
@@ -153,7 +132,6 @@ const MEDIA_GROUPS = {
     "assets/img/motorsport/galleries/testing full active aero on track grattan.web.mp4",
   ],
   sensors: [
-    "assets/img/motorsport/galleries/testing the ios app with real camera feed.webp",
     "assets/img/motorsport/galleries/testing thermal camera with esp32p4.web.mp4",
     "assets/img/motorsport/galleries/testing thermal camera with web interface.web.mp4",
   ],
@@ -185,24 +163,17 @@ const EXACT_MEDIA_TITLES = new Map([
   ["motorized load bank with custom made PCB.JPG", "Motorized electrical load bank and custom controls"],
   ["testing inverter.JPG", "Instrumented hybrid-inverter validation"],
   ["active-aero-install.JPG", "Installed C7 active-aero hardware"],
-  ["Me Standing on the Front Splitter 1.jpg", "Front splitter structural demonstration"],
-  ["Me Standing on the Front Splitter 2.jpg", "Front splitter load demonstration"],
-  ["showing the front splitter ramp High df vs low drag.JPG", "Front aero: high-downforce vs low-drag states"],
   ["waterjet aluminum bracket and post 1.mp4", "Waterjet-cut aluminum aero hardware"],
   ["waterjet aluminum bracket and post 2.MP4", "Aluminum bracket and post fabrication"],
-  ["using high pressure water to test the aerodynamics of the front ramp 1.mp4", "Front-ramp flow visualization test"],
   ["PCB 3d screenshot.png", "Active-aero controller PCB — 3D design"],
   ["PCB 3d screenshot back.png", "Active-aero controller PCB — rear layout"],
   ["PCB 2d screenshot.png", "Active-aero controller PCB — board layout"],
-  ["testing ios app.PNG", "Native iOS active-aero HMI"],
   ["testing active aero on track gingerman.mp4", "Active-aero track validation — Gingerman"],
   ["testing full active aero on track grattan.mp4", "Full active-aero track validation — Grattan"],
   ["c7-track 1.jpg", "C7 Grand Sport during track development"],
   ["sitting at driver seat on track.jpg", "Driver-side track development"],
   ["testing thermal camera with esp32p4.mp4", "ESP32-P4 thermal-camera integration test"],
   ["testing thermal camera with web interface.mp4", "Live tire-thermal web interface test"],
-  ["testing the ios app with real camera feed.JPG", "iOS HMI with live vehicle camera feed"],
-  ["testing the ios app with real camera feed 2.JPG", "Live camera integration in iOS HMI"],
 ]);
 
 function normalizeMode(mode) {
@@ -307,7 +278,6 @@ function mediaTitle(path) {
   if (lower.includes("clear coating")) return `Composite wing finishing and clear coat${suffix}`;
   if (lower.includes("fitting the real aluminum bracket")) return `Final aluminum bracket and wing fitment${suffix}`;
   if (lower.includes("fitting the 3d printed")) return `3D-printed bracket vehicle fit check${suffix}`;
-  if (lower.includes("installing the front splitter")) return `Front splitter installation${suffix}`;
   if (lower.includes("mating the 3d")) return `Wing-core assembly and fit-up${suffix}`;
   if (lower.includes("prototype demo in car meet")) return `Active-aero public prototype demonstration${suffix}`;
   if (lower.includes("car in snow with wing")) return `C7 active-aero installed configuration${suffix}`;
@@ -320,8 +290,6 @@ function mediaTitle(path) {
   if (lower.includes("meeting with c8 zr1")) return "Motorsport and vehicle-development event context";
   if (lower.includes("aluminum bracket")) return `Active-aero aluminum bracket hardware${suffix}`;
   if (lower.includes("brass insert")) return "Wing-end threaded insert integration";
-  if (lower.includes("painting the wood splitter")) return "Front splitter prototype finishing";
-  if (lower.includes("finish cutting the front splitter")) return "Front splitter fabrication";
   if (lower.includes("prototype of active wing")) return "Carbon wing / aluminum post / prototype bracket assembly";
   if (lower.includes("dsc_1292")) return "C7 development build detail";
   return bare.replace(/\b3d\b/gi, "3D").replace(/\bios\b/gi, "iOS").replace(/\bpcb\b/gi, "PCB").replace(/\bc7\b/gi, "C7").replace(/\bc8\b/gi, "C8").replace(/\bzr1\b/gi, "ZR1").replace(/\s+/g, " ").replace(/^./, (c) => c.toUpperCase());

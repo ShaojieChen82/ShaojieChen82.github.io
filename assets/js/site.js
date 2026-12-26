@@ -12,21 +12,35 @@
     );
   }
 
-  function installChinaMirrorVideoFallbacks() {
-    if (!isChinaMirrorHost()) return;
+  function installTrackVideoFallbacks(root = document) {
+    const local = location.hostname === "127.0.0.1" || location.protocol === "file:";
+    if (!isChinaMirrorHost() && !local) return;
 
     const replacements = [
       "assets/img/motorsport/galleries/testing active aero on track gingerman.web.mp4",
       "assets/img/motorsport/galleries/testing full active aero on track grattan.web.mp4"
     ];
-    document.querySelectorAll(".youtube-embed iframe").forEach((iframe, index) => {
+    root.querySelectorAll(".youtube-embed iframe, .mv3-youtube-frame iframe").forEach((iframe, index) => {
       const source = replacements[index];
       if (!source) return;
       const video = document.createElement("video");
       video.controls = true;
       video.playsInline = true;
       video.preload = "metadata";
-      video.setAttribute("aria-label", iframe.title || `On-track development video ${index + 1}`);
+      const track = index === 0 ? "GingerMan Raceway" : "Grattan Raceway";
+      video.setAttribute("aria-label", track);
+      const card = iframe.closest("article");
+      card.querySelector("h3").textContent = track;
+      // The private preview blocks remote frames. Keep the original videos available by link.
+      if (local) {
+        const link = document.createElement("a");
+        link.className = "original-track-link";
+        link.href = "https://www.youtube.com/watch?v=" + new URL(iframe.src).pathname.split("/").pop();
+        link.rel = "noopener noreferrer";
+        link.target = "_blank";
+        link.textContent = (index === 0 ? "Sebring" : "Homestead-Miami") + " on YouTube ↗";
+        card.appendChild(link);
+      }
       const sourceElement = document.createElement("source");
       sourceElement.src = source;
       sourceElement.type = "video/mp4";
@@ -96,17 +110,16 @@
 
   // Must be installed synchronously before analytics/reviews make API requests.
   installChinaMirrorApiRouter();
+  window.installTrackVideoFallbacks = installTrackVideoFallbacks;
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", installChinaMirrorVideoFallbacks, { once: true });
-  } else {
-    installChinaMirrorVideoFallbacks();
-  }
+    document.addEventListener("DOMContentLoaded", () => installTrackVideoFallbacks(), { once: true });
+  } else installTrackVideoFallbacks();
 
   const independentMobile = window.matchMedia("(max-width: 767px)").matches
     && ["home", "faq", "contact"].includes(document.body?.dataset.page || "");
 
   // Mobile v3 owns presentation/mode behavior on these pages, so avoid booting the
   // desktop portfolio DOM/media system there. Analytics remains global.
-  if (!independentMobile) loadClassicScript("assets/js/site-core.js?v=22");
+  if (!independentMobile) loadClassicScript("assets/js/site-core.js?v=23");
   loadClassicScript("assets/js/analytics.js?v=3");
 })();

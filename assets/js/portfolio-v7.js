@@ -32,7 +32,6 @@
     "fitting the real aluminum bracket and wing 1.JPG": "Final aluminum bracket and wing fitment — view 1",
     "fitting the real aluminum bracket and wing 2.JPG": "Final aluminum bracket and wing fitment — view 2",
     "prototype of active wing carbon fiber wing + aluminum post + plastic braket.JPG": "Prototype active-wing assembly: composite wing, aluminum post, and bracket",
-    "testing front ramp while front bumper disassembled.mp4": "Front-ramp actuation test with bumper removed",
   };
 
   function setText(selector, text) {
@@ -635,7 +634,7 @@
         }
       }
 
-      const image = event.target.closest?.('body[data-page="home"] .media-card img, body[data-page="home"] .dock-item img, body[data-page="home"] .project-cover img');
+      const image = event.target.closest?.('body[data-page="home"] :is(.media-card, .dock-item, .project-cover, .race-thumb) img');
       if (image) {
         event.preventDefault();
         event.stopImmediatePropagation();

@@ -113,6 +113,16 @@ body[data-page="home"] .ms-study .ms-caption {
 }
 .ms-support-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--ms-gap); margin-top: var(--ms-gap); align-items: stretch; }
 .ms-support-grid .ms-media-stage { flex: none; aspect-ratio: 4 / 3; }
+@media(min-width:1001px) {
+  .ms-support-grid.count-3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .ms-support-grid.count-2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+.ms-support-grid.count-5 .ms-video-figure .ms-media-stage { aspect-ratio: 16 / 9; }
+@media (min-width: 768px) {
+  .ms-support-grid.count-5 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .ms-support-grid.count-5 > * { grid-column: span 2; }
+  .ms-support-grid.count-5 > .ms-video-figure { grid-column: span 3; }
+}
 .ms-support-grid.count-1 > *, .ms-support-grid.count-2 > * { grid-column: span 2; }
 .ms-control-flow { list-style: none; padding: 0; margin: var(--ms-gap) 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
 .ms-control-flow li { position: relative; padding: 17px 25px; font-size: .85rem; font-weight: 650; text-align: center; }

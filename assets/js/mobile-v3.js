@@ -9,21 +9,6 @@
   let mediaObserver = null;
   let projectObserver = null;
 
-  const THEMES = {
-    professional: {
-      hero: "assets/img/background/CHPMicrogrid_background-1280.webp",
-      heroAlt: "Shaojie Chen professional portrait",
-      heroTitle: "I build real energy systems.",
-      heroBody: "Energy systems integration—from prototype to field support."
-    },
-    motorsport: {
-      hero: "assets/img/background/Motorsport_background-1280.webp",
-      heroAlt: "Shaojie Chen at the track",
-      heroTitle: "I build faster track systems.",
-      heroBody: "Active aero, embedded controls and sensing on my C7."
-    }
-  };
-
   const PROJECTS = {
     professional: [
       {
@@ -223,15 +208,13 @@
     });
   }
 
-  function createHero(mode, compact = false) {
-    const theme = THEMES[mode];
+  function createContactHero() {
     const section = document.createElement("section");
-    section.className = compact ? "mv3-hero mv3-hero-compact" : "mv3-hero";
+    section.className = "mv3-hero mv3-hero-compact";
     section.innerHTML = `
-      ${compact ? "" : `<img class="mv3-hero-image" src="${theme.hero}" alt="${theme.heroAlt}" fetchpriority="high" decoding="async" /><div class="mv3-hero-shade"></div>`}
       <div class="mv3-hero-copy">
-        <h1>${compact ? "Let’s connect." : theme.heroTitle}</h1>
-        ${compact ? "<p>Contact, resumes, and visitor feedback in one place.</p>" : `<p>${theme.heroBody}</p>`}
+        <h1>Let’s connect.</h1>
+        <p>Contact, resumes, and visitor feedback in one place.</p>
       </div>`;
     return section;
   }
@@ -327,7 +310,7 @@
     article.dataset.hydrated = "true";
     const slider = article.querySelector(".mv3-slider");
     slider.replaceChildren(...project.media.map(makeMediaSlide));
-    if (article.classList.contains("mv3-ms-project")) {
+    if (article.querySelector(".mv3-ms-media-nav")) {
       const cards = [...slider.children];
       const nav = article.querySelector(".mv3-ms-media-nav");
       let active = -1;
@@ -370,8 +353,12 @@
         ${project.stage ? `<span class="mv3-ms-stage">${project.stage}</span>` : ""}
       </header>
       <div class="mv3-slider" aria-label="${project.title} media"><div class="mv3-media-skeleton" aria-hidden="true"></div></div>
-      ${project.stage ? `<div class="mv3-ms-media-nav"><p aria-live="polite">1 / ${project.media.length} views · swipe or use arrows</p><div><button type="button" data-prev aria-label="Previous media: ${project.shortTitle}" disabled>←</button><button type="button" data-next aria-label="Next media: ${project.shortTitle}">→</button></div></div>` : project.story ? `<p class="mv3-chp-media-hint">${project.media.length > 1 ? `${project.media.length} views · swipe to explore` : "Tap either photo to enlarge"}</p>` : ""}
+      ${project.media.length > 1 ? `<div class="mv3-ms-media-nav"><p aria-live="polite">1 / ${project.media.length} views · swipe or use arrows</p><div><button type="button" data-prev aria-label="Previous media: ${project.shortTitle}" disabled>←</button><button type="button" data-next aria-label="Next media: ${project.shortTitle}">→</button></div></div>` : ""}
       ${projectNarrative(project)}`;
+    if (project.results || project.flow) {
+      const extra = document.querySelector("#" + project.id + " > :is(.race-results,.chp-control-flow)");
+      if (extra) article.appendChild(mobileCopy(extra));
+    }
     if (project.analysis?.length) {
       const analysis = document.createElement("section");
       analysis.className = "mv3-analysis-section";
@@ -416,13 +403,8 @@
   function createYouTubeEmbeds() {
     const section = document.createElement("section");
     section.className = "mv3-youtube-embeds";
-    const chinaMirror = window.__PORTFOLIO_CHINA_MIRROR__ === true;
-    const firstVideo = chinaMirror
-      ? '<video controls playsinline preload="metadata" aria-label="On-track development video 01"><source src="assets/img/motorsport/galleries/testing active aero on track gingerman.web.mp4" type="video/mp4"></video>'
-      : '<iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/ZX2A2YhbPO8" title="On-track development video 01" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
-    const secondVideo = chinaMirror
-      ? '<video controls playsinline preload="metadata" aria-label="On-track development video 02"><source src="assets/img/motorsport/galleries/testing full active aero on track grattan.web.mp4" type="video/mp4"></video>'
-      : '<iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/KGgSzXkcqwg" title="On-track development video 02" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+    const firstVideo = '<iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/ZX2A2YhbPO8" title="On-track development video 01" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+    const secondVideo = '<iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/KGgSzXkcqwg" title="On-track development video 02" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
     section.innerHTML = `
       <p>Track video</p>
       <h2>On-track development</h2>
@@ -430,11 +412,28 @@
         <article><div class="mv3-youtube-frame">${firstVideo}</div><h3>On-track development 01</h3></article>
         <article><div class="mv3-youtube-frame">${secondVideo}</div><h3>On-track development 02</h3></article>
       </div>`;
+    window.installTrackVideoFallbacks?.(section);
     return section;
   }
 
+  // Reuse the covers, interactive studies and results with phone anchors.
+  function mobileCopy(source) {
+    const copy = source.cloneNode(true);
+    if (copy.id) copy.id = "mobile-" + copy.id;
+    copy.querySelectorAll("[id]").forEach(node => { node.id = "mobile-" + node.id; });
+    copy.removeAttribute("data-mode-section");
+    copy.classList.remove("section", "mode-section", "home-showcase");
+    copy.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.hash = "mobile-" + link.hash.slice(1);
+    });
+    return copy;
+  }
+
   function renderHome(main, mode) {
-    main.appendChild(createHero(mode));
+    if (mode === "motorsport") {
+      main.append(mobileCopy(document.querySelector("body > main .race-cover")),
+        mobileCopy(document.getElementById("motorsport-projects")));
+    } else main.appendChild(mobileCopy(document.querySelector("body > main .energy-cover")));
     const group = document.createElement("section");
     group.className = "mv3-project-group";
     PROJECTS[mode].forEach((project) => group.appendChild(createProject(project)));
@@ -442,7 +441,7 @@
     if (mode === "professional") {
       const next = document.createElement("section");
       next.className = "mv3-chp-next";
-      next.innerHTML = `<h2>Connect this work to your engineering team.</h2><a href="${modeHref("contact.html", mode, "#resumes")}">View CHP / Microgrid resume →</a><a href="${modeHref("contact.html", mode)}">Get in touch →</a>`;
+      next.innerHTML = `<h2>Resume &amp; contact</h2><a href="${modeHref("contact.html", mode, "#resumes")}">View CHP / Microgrid resume →</a><a href="${modeHref("contact.html", mode)}">Get in touch →</a>`;
       main.appendChild(next);
     }
     if (mode === "motorsport") {
@@ -520,8 +519,8 @@
     }
   }
 
-  function renderContact(main, mode) {
-    main.appendChild(createHero(mode, true));
+  function renderContact(main) {
+    main.appendChild(createContactHero());
     const section = document.createElement("section");
     section.className = "mv3-contact-resume-section";
     section.innerHTML = `<div class="mv3-section-title"><p>Contact & Resume</p><h2>Everything in one place.</h2></div>`;
@@ -530,6 +529,9 @@
     resumeLabel.className = "mv3-resume-label";
     resumeLabel.textContent = "Resumes";
     section.appendChild(resumeLabel);
+    if (location.hash === "#resumes") {
+      requestAnimationFrame(() => resumeLabel.scrollIntoView({block:"start",behavior:"instant"}));
+    }
     const rail = document.createElement("div");
     rail.className = "mv3-resume-rail";
     rail.appendChild(makeResumeCard("Energy Systems", "CHP · Microgrid · BESS · Controls", "assets/files/CHP%20Resume%20Screenshot-960.webp", "assets/files/Shaojie_Chen_Resume_Microgrid_CHP.pdf"));
@@ -553,7 +555,7 @@
     const page = document.body.dataset.page;
     if (page === "home") renderHome(main, mode);
     else if (page === "faq") renderFAQ(main);
-    else if (page === "contact") renderContact(main, mode);
+    else if (page === "contact") renderContact(main);
   }
 
   function init() {

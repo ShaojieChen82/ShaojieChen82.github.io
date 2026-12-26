@@ -63,30 +63,12 @@ def case(project):
 '''
 
 
-def overview():
-    cards = []
-    for project in DATA['projects']:
-        media = project['feature']
-        cards.append(f'''        <a class="project-card home-project-link visual-project-card" href="#{project['id']}">
-          <div class="project-cover project-cover-contain"><img loading="lazy" src="{E(media['small'])}" alt="{E(media['caption'])}" /></div>
-          <div class="project-card-copy"><div class="project-index">{E(project['eyebrow'])}</div><h3>{E(project['shortTitle'])}</h3><ul class="project-highlights">{''.join(f"<li>{E(item)}</li>" for item in project["highlights"])}</ul></div>
-        </a>''')
-    return '''    <section class="section home-showcase mode-section" data-mode-section="professional" id="professional-projects">
-      <div class="section-heading split-heading"><div><p class="eyebrow">CHP / MicroGrid Engineering</p><h2>Professional Work</h2></div><a class="text-link" href="#e8kw">Explore selected case studies ↓</a></div>
-      <div class="project-grid visual-project-grid professional-project-grid">
-''' + '\n'.join(cards) + '''
-      </div>
-    </section>'''
-
-
 def outputs():
     index = (ROOT / 'index.html').read_text()
-    # First build replaces the legacy sections; subsequent builds replace the marked block.
-    index = re.sub(r'[ \t]*<section class="section home-showcase mode-section" data-mode-section="professional" id="professional-projects">.*?</section>', overview(), index, count=1, flags=re.S)
     stories = '\n'.join(case(p) for p in DATA['projects'])
     stories = re.sub(r'(?m)^[ \t]+$', '', stories)
     stories += '''    <section class="chp-next-step mode-section" data-mode-section="professional" aria-label="Continue the conversation">
-      <div><p class="eyebrow">Continue the conversation</p><h2>Connect this work to your engineering team.</h2></div>
+      <div><h2>Resume &amp; contact</h2></div>
       <div class="chp-next-actions"><a class="button primary" href="contact.html#resumes">View CHP / Microgrid resume</a><a class="button secondary" href="contact.html">Get in touch</a></div>
     </section>
 '''

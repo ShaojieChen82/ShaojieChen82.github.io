@@ -22,13 +22,12 @@
   }
 
   loadStylesheet('assets/css/portfolio-showcase-v3.css?v=3', 'showcase-v3');
-  loadStylesheet('assets/css/portfolio-v7.css?v=1', 'portfolio-v7');
+  loadStylesheet('assets/css/portfolio-v7.css?v=2', 'portfolio-v7');
   loadStylesheet('assets/css/c7-aero-tune-v1.css?v=1', 'c7-aero-tune-v1');
   loadStylesheet('assets/css/case-study-tune-v2.css?v=1', 'case-study-tune-v2');
   loadStylesheet('assets/css/layout-tune-v4.css?v=3', 'layout-tune-v4');
 
-  loadScript('assets/js/portfolio-v7.js?v=5', 'v7');
-  loadScript('assets/js/c7-aero-tune-v1.js?v=2', 'c7-aero-tune-v1');
-  loadScript('assets/js/case-study-tune-v3.js?v=4', 'case-study-tune-v3');
+  loadScript('assets/js/portfolio-v7.js?v=7', 'v7');
+  loadScript('assets/js/case-study-tune-v3.js?v=6', 'case-study-tune-v3');
   loadScript('assets/js/layout-tune-v4.js?v=4', 'layout-tune-v4');
 })();

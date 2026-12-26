@@ -8,7 +8,6 @@
       mediaGroup: 'canControls',
       items: [
         'assets/img/motorsport/galleries/PCB 3d screenshot.webp',
-        'assets/img/motorsport/galleries/testing ios app.webp',
         'assets/img/motorsport/galleries/PCB 2d screenshot.webp',
       ],
       leftSupportCount: 2,
@@ -89,9 +88,7 @@
 
   const TITLES = {
     'PCB 3d screenshot.png': 'Active-aero controller PCB — 3D design',
-    'testing ios app.PNG': 'Native iOS active-aero HMI',
     'PCB 2d screenshot.png': 'Active-aero controller PCB — board layout',
-    'testing the ios app with real camera feed 2.JPG': 'Live vehicle sensing interface',
     'testing thermal camera with esp32p4.mp4': 'ESP32-P4 thermal-camera integration test',
     'testing thermal camera with web interface.mp4': 'Live tire-thermal visualization test',
     'c7-track 2.jpg': 'C7 Grand Sport during track development',
@@ -205,7 +202,7 @@
     const labels = ['Sebring International Raceway', 'Homestead-Miami Speedway'];
     document.querySelectorAll('#track-videos .youtube-card').forEach((card, index) => {
       const label = labels[index];
-      if (!label) return;
+      if (!label || card.querySelector('video')) return;
       const heading = card.querySelector('h3');
       const iframe = card.querySelector('iframe');
       if (heading && heading.textContent !== label) heading.textContent = label;
