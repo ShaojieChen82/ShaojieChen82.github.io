@@ -214,7 +214,7 @@ function setCustomBackground(mode) {
   document.body.style.setProperty("--page-bg-image", `url('${imagePath}?v=17')`); document.body.style.setProperty("--page-bg-position", position);
 }
 function ensureNavigation() {
-  document.querySelectorAll(".nav").forEach((nav) => { nav.innerHTML = `<a href="index.html">Home</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a>`; });
+  document.querySelectorAll(".nav").forEach((nav) => { nav.innerHTML = `<a href="index.html">Home</a><a href="intake.html">Research</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a>`; });
 }
 function cleanHeaderIdentity() {
   document.querySelectorAll(".avatar-shell").forEach((avatar) => avatar.remove());

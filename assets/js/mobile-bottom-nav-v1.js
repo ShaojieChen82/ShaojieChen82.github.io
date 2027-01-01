@@ -4,6 +4,7 @@
 
   const pageToPath = {
     home: "index.html",
+    research: "intake.html",
     faq: "faq.html",
     contact: "contact.html"
   };
@@ -63,6 +64,7 @@
       nav.setAttribute("aria-label", "Primary mobile navigation");
       nav.innerHTML = `
         <a href="#" data-bottom-page="home">Home</a>
+        <a href="#" data-bottom-page="research">Research</a>
         <a href="#" data-bottom-page="faq">FAQ</a>
         <a href="#" data-bottom-page="contact">Contact</a>`;
       root.appendChild(nav);

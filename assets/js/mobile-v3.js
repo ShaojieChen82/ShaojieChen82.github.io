@@ -169,6 +169,7 @@
         <div class="mv3-menu-handle" aria-hidden="true"></div>
         <p class="mv3-menu-label">Navigate</p>
         <a href="${modeHref("index.html", mode)}" data-nav-page="index.html"><span>Home</span><b>→</b></a>
+        <a href="${modeHref("intake.html", mode)}" data-nav-page="intake.html"><span>Research</span><b>→</b></a>
         <a href="${modeHref("faq.html", mode)}" data-nav-page="faq.html"><span>FAQ</span><b>→</b></a>
         <a href="${modeHref("contact.html", mode)}" data-nav-page="contact.html"><span>Contact</span><b>→</b></a>
       </nav>`;
@@ -438,6 +439,9 @@
     group.className = "mv3-project-group";
     PROJECTS[mode].forEach((project) => group.appendChild(createProject(project)));
     main.appendChild(group);
+    const research = mobileCopy(document.querySelector("body > main .intake-feature"));
+    research.querySelectorAll("a").forEach(a => { a.href = modeHref("intake.html", mode); });
+    main.appendChild(research);
     if (mode === "professional") {
       const next = document.createElement("section");
       next.className = "mv3-chp-next";
@@ -535,7 +539,7 @@
     const rail = document.createElement("div");
     rail.className = "mv3-resume-rail";
     rail.appendChild(makeResumeCard("Energy Systems", "CHP · Microgrid · BESS · Controls", "assets/files/CHP%20Resume%20Screenshot-960.webp", "assets/files/Shaojie_Chen_Resume_Microgrid_CHP.pdf"));
-    rail.appendChild(makeResumeCard("Motorsport", "Active Aero · CAN · Vehicle Dynamics", "assets/files/Motorsport%20Resume%20Screenshot-960.webp", "assets/files/Shaojie_Chen_Resume_Motorsport.pdf"));
+    rail.appendChild(makeResumeCard("Motorsport", "Active Aero · CAN · Vehicle Dynamics", "assets/files/Motorsport%20Resume%20Screenshot-960.webp", "assets/files/Shaojie_Chen_Resume_Motorsport.pdf?v=2"));
     section.appendChild(rail);
     main.appendChild(section);
     if (feedbackSection) {

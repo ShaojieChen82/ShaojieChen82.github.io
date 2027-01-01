@@ -4,14 +4,14 @@
 
     if (!document.querySelector('script[data-mobile-v3-loader="true"]')) {
       const script = document.createElement("script");
-      script.src = "assets/js/mobile-v3.js?v=15";
+      script.src = "assets/js/mobile-v3.js?v=16";
       script.dataset.mobileV3Loader = "true";
       document.head.appendChild(script);
     }
 
     if (!document.querySelector('script[data-mobile-bottom-nav-loader="true"]')) {
       const navScript = document.createElement("script");
-      navScript.src = "assets/js/mobile-bottom-nav-v1.js?v=2";
+      navScript.src = "assets/js/mobile-bottom-nav-v1.js?v=3";
       navScript.dataset.mobileBottomNavLoader = "true";
       document.head.appendChild(navScript);
     }
