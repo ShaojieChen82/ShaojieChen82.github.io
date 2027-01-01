@@ -1,0 +1,195 @@
+/* Scope these styles to the embedded CFD viewer, including its mobile controls. */
+intake-flow {display:block;--pad:clamp(17px,2.2vw,32px);--hair:#344355;--soft:#bdcedd}
+intake-flow[hidden] {display:none}
+intake-flow .flowbox {color:#fff;background:var(--navy,#0b131e)}
+intake-flow :is(.flow-choices,.flow-tools,.flow-instruments,.flow-caption),intake-flow .flow-slide>span {
+  display:flex;align-items:center;justify-content:space-between;gap:14px
+}
+intake-flow .flow-choices {padding:17px var(--pad);border-bottom:1px solid var(--hair)}
+intake-flow [role=group] {display:flex}
+intake-flow button {background:none;color:#d2ddea;border:1px solid #586675;white-space:nowrap}
+intake-flow button+button {border-left:none}
+intake-flow button:hover {color:#fff;background:#243a52}
+intake-flow button[aria-pressed=true] {background:#f9fbfd;border-color:#f9fbfd;color:var(--navy)}
+intake-flow :is(button,input,canvas):focus-visible {outline:2px solid #81edeb;outline-offset:3px;z-index:2}
+intake-flow .flow-body {display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1fr)}
+intake-flow .flow-world {position:relative}
+intake-flow .flow-stage {
+  overflow:hidden;
+  width:100%;aspect-ratio:2.24;min-height:235px;position:relative;
+  background:radial-gradient(ellipse at center,#132536 0%,transparent 70%)
+}
+intake-flow .flow-stage canvas {position:absolute;inset:0;width:100%;height:100%;display:block}
+intake-flow .geometry {cursor:grab;touch-action:none}
+intake-flow .geometry:active {cursor:grabbing}
+intake-flow .motion {pointer-events:none}
+intake-flow .flow-tools {padding:5px var(--pad) 18px;color:var(--soft);font-size:14px}
+intake-flow .flow-tools button {min-height:36px;padding:.38em 1em;font-size:13px}
+intake-flow .flow-tools :is(.smaller,.larger) {font:400 20px/1 var(--mono);padding:.3em .7em}
+intake-flow .play {min-width:5em}
+intake-flow .flow-cut {
+  border-left:1px solid var(--hair);display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:clamp(16px,2vw,30px);padding:18px 0;text-align:center
+}
+intake-flow .flow-map {position:relative;width:65%;aspect-ratio:1;flex:none}
+intake-flow .flow-map:before {
+  content:"";position:absolute;inset:-3px;border:1px solid #afc6db88;border-radius:50%;pointer-events:none
+}
+intake-flow .flow-map canvas {
+  display:block;width:100%;height:100%;cursor:crosshair;touch-action:pan-y;image-rendering:pixelated
+}
+intake-flow .flow-map i,intake-flow .projected-probe {
+  border:1.5px solid #fff;box-shadow:0 0 0 1px #142136,inset 0 0 0 1px #142136;
+  border-radius:50%;position:absolute;width:12px;height:12px;transform:translate(-50%,-50%);pointer-events:none
+}
+intake-flow .projected-probe {width:10px;height:10px}
+intake-flow .plane-title {color:var(--soft);font:400 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em}
+intake-flow .cell-readout {margin:.27em 0;font:500 clamp(18px,1.95vw,29px)/1.25 var(--mono);letter-spacing:-.05em}
+intake-flow .cell-compare {font:13px/1.5 var(--mono);color:#8ff3ed;margin:0 0 .6em}
+intake-flow .cell-location {color:#d5e1ea;font:13px/1.5 var(--mono)}
+intake-flow .cell-hint {color:#abc0d2;margin-top:.52em;font-size:13px}
+intake-flow .flow-instruments {
+  border-top:1px solid var(--hair);padding:18px var(--pad) 22px;align-items:flex-start;gap:8%
+}
+intake-flow :is(.flow-color,.flow-slide) {width:46%;font:13px/1.5 var(--mono)}
+intake-flow .flow-slide span {gap:4px}
+intake-flow .flow-slide b {font-weight:500;color:#8ff3ed}
+intake-flow .flow-slide input {
+  display:block;margin:0;width:100%;height:28px;appearance:none;background:transparent;
+  accent-color:#e1effd;cursor:ew-resize;touch-action:pan-y
+}
+intake-flow .flow-slide input::-webkit-slider-runnable-track {height:3px;background:#7d91a5}
+intake-flow .flow-slide input::-webkit-slider-thumb {appearance:none;width:15px;height:15px;background:white;border:none;border-radius:50%;margin-top:-6px}
+intake-flow .flow-slide input::-moz-range-track {height:3px;background:#7d91a5}
+intake-flow .flow-slide input::-moz-range-thumb {width:15px;height:15px;background:white;border:none;border-radius:50%}
+intake-flow .flow-slide input:focus-visible {outline-offset:-2px}
+intake-flow .flow-gradient {height:8px;margin:10px 0;background:#394456}
+intake-flow :is(.flow-levels,.flow-range) {position:relative;font-size:12px;line-height:1.25;min-height:15px;color:#c9d8e5}
+intake-flow .flow-levels span {position:absolute;transform:translateX(-50%)}
+intake-flow .flow-levels span:first-child {transform:none}
+intake-flow .flow-levels span:last-child {transform:translateX(-100%)}
+intake-flow .flow-caption {align-items:flex-start;color:var(--muted);line-height:1.55;font-size:14px;margin-top:14px}
+intake-flow .flow-frame {font:13px/1.55 var(--mono);white-space:nowrap}
+@media(max-width:1000px) {
+  intake-flow .flow-choices button {padding-inline:.82em}
+  intake-flow :is(.cell-location,.cell-compare) {font-size:12px}
+}
+@media(max-width:767px) {
+  intake-flow {--pad:5vw}
+  intake-flow .flowbox {margin-inline:-5vw}
+  intake-flow .flow-choices {flex-wrap:wrap;gap:9px;padding:14px var(--pad)}
+  intake-flow .flow-choices button {padding:.4em clamp(7px,2vw,12px);font-size:clamp(12px,3.3vw,14px)}
+  intake-flow .flow-body {display:block}
+  intake-flow .flow-stage {aspect-ratio:2.13;min-height:180px}
+  intake-flow .flow-tools {padding:3px var(--pad) 12px;gap:5px;font-size:clamp(11px,3vw,13px)}
+  intake-flow .flow-tools button {min-height:37px;padding:.35em .75em;font-size:12px}
+  intake-flow .flow-tools :is(.smaller,.larger) {font-size:18px;padding-inline:.6em}
+  intake-flow .flow-cut {
+    flex-direction:row;border-left:0;border-top:1px solid var(--hair);text-align:left;
+    gap:6vw;padding:17px var(--pad);justify-content:flex-start
+  }
+  intake-flow .flow-map {width:min(33vw,145px)}
+  intake-flow .flow-map i {width:10px;height:10px}
+  intake-flow .plane-title {font-size:clamp(10px,2.75vw,12px);letter-spacing:.04em}
+  intake-flow .cell-readout {font-size:clamp(17px,4.6vw,22px)}
+  intake-flow :is(.cell-location,.cell-compare) {font-size:clamp(10px,2.65vw,13px);letter-spacing:-.04em}
+  intake-flow .projected-probe {width:7px;height:7px}
+  intake-flow .cell-hint {font-size:12px;margin-top:.4em}
+  intake-flow .flow-instruments {flex-direction:column-reverse;gap:14px;padding:15px var(--pad) 18px}
+  intake-flow :is(.flow-color,.flow-slide) {width:100%;font-size:12px}
+  intake-flow .flow-range,intake-flow .flow-levels {font-size:11px}
+  intake-flow .flow-gradient {margin:7px 0}
+  intake-flow .flow-caption {display:grid;gap:6px}
+  intake-flow .flow-frame {font-size:12px}
+}
+@media(max-width:609px) {
+  intake-flow .flow-choices [role=group] {width:100%}
+  intake-flow .flow-choices button {flex:auto}
+}
+@media(max-width:359px),(min-width:768px) and (max-width:850px) {
+  intake-flow .flow-levels span:nth-last-child(2) {transform:translateX(-64%)}
+}
+@media(max-width:359px) {
+  intake-flow .flow-tools span {max-width:52px;line-height:1.18}
+  intake-flow .flow-choices button {padding-inline:5px}
+  intake-flow .flow-frame {font-size:11px}
+}
+@media print {
+  intake-flow :is(.flow-tools,.motion) {display:none}
+}
+
+/* The transient case has a separate time axis and field ranges. */
+.flow-heading [data-view=startup] {color:var(--sea);font-weight:600}
+.flow-heading [data-view=startup] span {font-size:.82em;margin-right:3px}
+.startup-notes {max-width:880px}
+intake-flow:not(.starting) .startup-only,
+intake-flow.starting :is(.projected-probe,.flow-cut,.flow-instruments .flow-slide,.play),
+intake-flow.starting .flow-choices [aria-label="3D injection condition"],
+intake-flow.starting .flow-caption:not(.startup-only) {display:none}
+intake-flow .run-title {color:#fff;font-weight:600;letter-spacing:-.02em}
+intake-flow .run-title span {color:var(--soft);font:13px var(--mono);margin-left:12px}
+intake-flow .loading-run:not(:empty) {position:absolute;inset:0;background:var(--navy);display:grid;place-items:center;color:var(--soft);text-align:center;padding:16px;z-index:1}
+intake-flow .startup-history {
+  padding:20px var(--pad);border-left:1px solid var(--hair);
+  display:flex;flex-direction:column;gap:12px;justify-content:center;min-width:0
+}
+intake-flow .run-plot svg {display:block;width:100%;margin-top:10px;overflow:visible}
+intake-flow .run-plot text {font:11px var(--mono);fill:var(--soft)}
+intake-flow .run-plot path {stroke:var(--hair)}
+intake-flow .run-plot .moment {stroke:#fff;stroke-dasharray:3 2}
+intake-flow .run-plot polyline {stroke-width:2;stroke-linejoin:round;fill:none}
+intake-flow .outlet-curve {stroke:#53e3ce}
+intake-flow .ambient-curve {stroke:#8bbaff;stroke-dasharray:4 3}
+intake-flow .outlet-pin {fill:#53e3ce}
+intake-flow .ambient-pin {fill:#8bbaff}
+intake-flow .startup-history dl {margin:0;font-size:14px}
+intake-flow .startup-history dl div {display:flex;justify-content:space-between;align-items:baseline;gap:6px;padding:.34em 0}
+intake-flow .startup-history dd {margin:0;font:15px var(--mono)}
+intake-flow .startup-history .ambient-key {color:#8bbaff}
+intake-flow .startup-history .outlet-key {color:#53e3ce}
+intake-flow .run-state {font-size:14px;line-height:1.4;color:var(--soft);border-top:1px solid var(--hair);padding-top:12px;min-height:4em}
+intake-flow .transport {display:flex;gap:clamp(15px,4vw,60px);align-items:center;border-top:1px solid var(--hair);padding:15px var(--pad)}
+intake-flow .transport .flow-slide {flex:1}
+intake-flow .transport .run-play {color:var(--navy);background:white;min-width:7.3em}
+intake-flow .transport button+button {font:22px/1 var(--mono);padding:.3em .65em}
+intake-flow .transport button:disabled {cursor:default;color:#667785}
+intake-flow .run-index {color:var(--soft)}
+intake-flow .playback-note {font-size:14px;width:46%;color:var(--soft)}
+@media(max-width:1000px) {
+  intake-flow .startup-history {padding-inline:14px;gap:6px}
+  intake-flow .startup-history dl,intake-flow .startup-history dd,intake-flow .run-state {font-size:12px}
+  intake-flow .run-state {min-height:5.4em}
+}
+@media(max-width:767px) {
+  intake-flow .startup-history {display:grid;grid-template-columns:1fr 1fr;gap:10px 5%;align-items:center;padding:15px var(--pad);border-left:0;border-top:1px solid var(--hair)}
+  intake-flow .startup-history .run-state {grid-column:1/-1;min-height:3.7em;padding-top:9px}
+  intake-flow .startup-history dl div {padding-block:.3em}
+  intake-flow .transport {padding-block:13px;gap:10px}
+  intake-flow .transport .run-play {min-width:6.2em;padding-inline:6px}
+  intake-flow .transport button+button {padding-inline:.42em}
+  intake-flow .playback-note {width:100%;font-size:13px}
+  intake-flow.starting .flow-instruments {flex-direction:column}
+  intake-flow .run-title {font-size:14px}
+  intake-flow .run-title span {font-size:12px}
+}
+@media(max-width:580px) {
+  .flow-heading {flex-wrap:wrap}
+  .flow-heading .toggle {width:100%;justify-content:space-between;gap:6px}
+  .flow-heading .tag {margin-top:14px}
+  .flow-heading button {font-size:14px}
+  intake-flow .run-title {width:100%;display:flex;justify-content:space-between;align-items:center}
+}
+@media(max-width:430px) {
+  intake-flow .run-plot text {font-size:16px}
+  intake-flow .run-plot text:not([text-anchor="middle"]) {font-size:14px}
+  intake-flow .run-plot text[text-anchor="middle"]:nth-last-of-type(2) {display:none}
+  intake-flow .run-index {font-size:10px;letter-spacing:-.05em}
+  intake-flow .startup-history dl {font-size:11px}
+  intake-flow .startup-history dd {font-size:11px}
+}
+@media(max-width:370px) {
+  intake-flow .run-index {display:none}
+  intake-flow .startup-history dl div {gap:2px}
+  intake-flow .startup-history :is(dl,dd) {font-size:10px}
+  .flow-heading button {font-size:13px}
+}

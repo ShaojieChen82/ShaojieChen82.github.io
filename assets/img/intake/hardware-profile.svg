@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1434" height="831" viewBox="0 0 960 556" role="img" aria-labelledby="title desc">
+  <title id="title">Intake entrance from the solver mesh</title>
+  <desc id="desc">Longitudinal half section in millimeters. The nozzle ends 3.175 mm before the inlet. The entrance lip has a 3.175 mm radius. Dots mark radial profile vertices.</desc>
+  <defs>
+    <pattern id="grid" width="90" height="90" patternUnits="userSpaceOnUse"><path d="M90 0 H0 V90" fill="none" stroke="#234059" stroke-width="1.5"/></pattern>
+    <marker id="tip" markerWidth="9" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#ffc269"/></marker>
+  </defs>
+  <rect width="960" height="556" fill="#0b1b2a"/>
+  <rect width="960" height="556" fill="url(#grid)"/>
+  <path fill="#293e50" stroke="#6de2d3" stroke-width="3.5" d="M378.45 -3 L378.45,95.67 379.152,104.616 381.24,113.328 384.678,121.608 389.358,129.258 395.19,136.08 402.012,141.912 409.662,146.592 417.942,150.03 426.654,152.118 435.6,152.82 1807.2,152.82 V-3"/>
+  <g fill="#e2fbf8"><circle cx="378.45" cy="95.67" r="3.6"/><circle cx="379.152" cy="104.616" r="3.6"/><circle cx="381.24" cy="113.328" r="3.6"/><circle cx="384.678" cy="121.608" r="3.6"/><circle cx="389.358" cy="129.258" r="3.6"/><circle cx="395.19" cy="136.08" r="3.6"/><circle cx="402.012" cy="141.912" r="3.6"/><circle cx="409.662" cy="146.592" r="3.6"/><circle cx="417.942" cy="150.03" r="3.6"/><circle cx="426.654" cy="152.118" r="3.6"/><circle cx="435.6" cy="152.82" r="3.6"/></g>
+  <path fill="#293e50" stroke="#e2ebf5" stroke-width="3.5" d="M0,365.868 L222.318,365.868 321.3,423.018 0,423.018"/>
+  <path fill="none" stroke="#7391aa" stroke-width="2" stroke-dasharray="12 9" d="M0 450 H960"/>
+  <g stroke="#ffc269" stroke-width="2" fill="none">
+    <path d="M321.3 428 V276 M378.45 102 V332" stroke-dasharray="6 5"/>
+    <path d="M323.3 296 H376.45" marker-start="url(#tip)" marker-end="url(#tip)"/>
+    <path d="M378.45 296 H427 M524 76 H461 L395.19,136.08" />
+    <path d="M40 506 h90 M40 498 v16 M130 498v16"/>
+  </g>
+  <g font-family="Helvetica, Arial, sans-serif" font-size="31" fill="#fff">
+    <text x="40" y="79">Ambient air</text>
+    <text x="40" y="404">Nozzle</text>
+    <text x="442" y="305" fill="#ffc269">3.175 mm gap</text>
+    <text x="544" y="85" fill="#ffc269">3.175 mm inlet radius</text>
+    <text x="150" y="515">5 mm</text>
+    <text x="785" y="515" text-anchor="end">Runner axis</text>
+    <text x="925" y="205" text-anchor="end">Runner wall</text>
+  </g>
+</svg>

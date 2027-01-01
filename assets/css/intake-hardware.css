@@ -1,0 +1,38 @@
+/* Chapter 04. Let the two original photographs share a common baseline. */
+.hardware .rig {margin-top:24px}
+.hardware .rig>div {display:grid;grid-template-columns:16fr 9fr;gap:8px}
+.hardware a {position:relative;display:block;cursor:zoom-in}
+.hardware a::after {
+  content:"+";display:grid;place-items:center;position:absolute;bottom:8px;right:8px;
+  width:29px;height:29px;font:400 22px/1 var(--mono);color:white;background:#0b131ed9
+}
+.hardware a:hover::after,.hardware a:focus-visible::after {background:var(--sea)}
+.hardware img {display:block;width:100%;height:auto}
+.hardware figcaption {font:400 14px/1.48 "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--muted);margin-top:10px;letter-spacing:0;text-wrap:pretty}
+.hardware .rig + .note {margin:18px 0 0}
+.hardware-model>p:first-child {font-size:clamp(17px,1.34vw,20px);line-height:1.52;letter-spacing:-.012em;text-wrap:pretty}
+.hardware-model .toggle {margin:23px 0 14px}
+.hardware-model .note {margin:18px 0 0;border-left:2px solid var(--sea);padding-left:14px}
+.hardware-zoom {
+  padding:0;background:var(--navy);border:0;width:fit-content;max-width:95vw;
+  max-height:95dvh;color:white;overflow:auto
+}
+.hardware-zoom::backdrop {background:#07121fe0}
+.hardware-zoom img {display:block;max-height:calc(95dvh - 52px);max-width:95vw;object-fit:contain}
+.hardware-zoom button {display:block;margin:6px 6px 6px auto;color:white;border-color:#8191a2}
+.hardware-zoom button:hover {color:var(--ink)}
+.chapter.hardware {row-gap:34px}
+.experiment {grid-column:1/-1;padding-top:24px;border-top:1px solid var(--line)}
+.experiment h3 {display:flex;gap:8px;align-items:baseline;justify-content:space-between;flex-wrap:wrap;margin-bottom:18px}
+.experiment h3 span {font-size:14px;color:var(--muted);font-weight:400;letter-spacing:0}
+.experiment-gallery {display:grid;grid-template-columns: .57fr .75fr .75fr 1.33fr;gap:1.4%}
+.experiment-gallery a {height:min(25.2vw,370px)}
+.experiment-gallery img {height:100%;object-fit:cover}
+@media (max-width:767px) {
+  .hardware .rig {margin-top:18px}
+  .hardware-model .toggle {margin:18px 0 12px}
+  .experiment {margin-top:25px}
+  .experiment-gallery {grid-template-columns:1fr 1fr;gap:20px 12px}
+  .experiment-gallery a {height:53vw}
+  .experiment-gallery figcaption {font-size:13px;margin-top:7px}
+}

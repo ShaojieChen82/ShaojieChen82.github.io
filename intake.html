@@ -5,10 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Compressed air injection | Shaojie Chen · University of Miami</title>
   <meta name="description" content="Explore Shaojie Chen’s M.S. thesis on an engine intake runner. Compare CFD velocity and pressure fields, trace the sources of extra air and check the results against flow bench measurements.">
-  <link rel="stylesheet" href="assets/css/intake.css?v=1">
-  <script defer src="assets/js/intake-data.js?v=1"></script>
+  <link rel="stylesheet" href="assets/css/intake.css?v=3">
+  <script defer src="assets/js/intake-data.js?v=3"></script>
   <script defer src="assets/js/intake-fields.js?v=1"></script>
-  <script defer src="assets/js/intake.js?v=1"></script>
+  <link rel="stylesheet" href="assets/css/intake-3d.css?v=2">
+  <link rel="stylesheet" href="assets/css/intake-hardware.css?v=2">
+  <script defer src="assets/js/intake-3d-data.js?v=1"></script>
+  <script defer src="assets/js/intake-3d.js?v=2"></script>
+  <script defer src="assets/js/intake-startup-data.js?v=1"></script>
+  <script defer src="assets/js/intake-startup.js?v=1"></script>
+  <script defer src="assets/js/intake-hardware.js?v=1"></script>
+  <script defer src="assets/js/intake.js?v=3"></script>
 </head>
 <body>
   <header>
@@ -18,73 +25,219 @@
     </div>
   </header>
   <main class="wrap">
-    <div class="intro">
+    <section class="intro" id="overview" aria-labelledby="title">
       <div>
-        <p class="tag">Master’s thesis <span>/</span> University of Miami <span>/</span> 2022</p>
-        <h1>Compressed air injection</h1>
+        <p class="tag">01 <span>/</span> Master’s thesis <span>/</span> University of Miami <span>/</span> 2022</p>
+        <h1 id="title">Compressed air injection</h1>
       </div>
-      <p class="lead">I modeled a jet of compressed air in an engine intake runner. At 50 psig, the simulation showed a <strong>17.72% increase</strong> in outlet mass flow. Where did the extra air come from?</p>
-    </div>
-    <figure class="viewer" aria-label="Interactive intake runner cross-section">
-      <div class="toolbar">
-        <div class="toggle" role="group" aria-label="Injection condition">
-          <button data-run="off" aria-pressed="false">No injection</button>
-          <button data-run="on" aria-pressed="true">50 psig</button>
-        </div>
-        <div class="toggle" role="group" aria-label="Flow variable">
-          <button data-field="speed" aria-pressed="true">Speed</button>
-          <button data-field="pressure" aria-pressed="false">Static pressure</button>
-        </div>
+      <div class="overview">
+        <p class="lead">In my engine intake simulation at 50 psig, each gram of injected air drew in <strong id="intro-ratio">1.25 g</strong> of extra ambient air. Outlet mass flow rose <strong id="intro-gain">17.72%</strong>.</p>
+        <div class="shortcuts"><a href="#entrainment">Mass balance ↓</a><a href="#bench">Bench tests ↓</a><a href="#feasibility">Feasibility ↓</a></div>
       </div>
-      <div class="field">
-        <img id="section" src="assets/img/intake/on-speed.png" width="1960" height="736" alt="Air speed in the intake runner with injection. The jet spreads and slows downstream.">
-        <span class="flow-label">Ambient air ↘</span>
-        <span class="nozzle-label">Nozzle</span>
-        <span class="exit-label">Outlet →</span>
-        <span class="marker" aria-hidden="true"></span>
-        <input id="probe" type="range" min="0" max="82.5" step="0.5" value="20" aria-label="Probe distance downstream of the nozzle tip in millimeters">
-      </div>
-      <div class="instruments">
-        <div class="scale">
-          <div class="micro" id="scale-unit">Speed · m/s</div>
-          <div class="ramp"></div><div class="ticks"></div>
-        </div>
-        <div class="readout">
-          <label for="probe" class="micro">Drag the probe <span>↔</span></label>
-          <output for="probe" id="sample"></output>
+    </section>
+    <section class="explore" id="flow" aria-label="Flow fields">
+      <div class="flow-heading">
+        <p class="tag">02 <span>/</span> Flow field</p>
+        <div class="toggle" role="group" aria-label="Flow view">
+          <button data-view="spatial" aria-pressed="true" aria-controls="spatial">3D flow</button>
+          <button data-view="startup" aria-pressed="false" aria-controls="spatial"><span aria-hidden="true">▶</span> Play startup</button>
+          <button data-view="cut" aria-pressed="false" aria-controls="cut">Axial section</button>
         </div>
       </div>
-    </figure>
-    <div class="caption">
-      <span>CONVERGE CFD · The probe reads local values near the runner axis. Distance starts at the nozzle tip.</span>
-      <span id="frame"></span>
-    </div>
-
-    <section class="chapter">
+      <div id="spatial"><intake-flow></intake-flow></div>
+      <details class="startup-notes" hidden>
+        <summary>How I reconstructed startup</summary>
+        <p>Both regions start at rest. The pressure conditions drive the nozzle and the intake together. This is a simulated startup, with no moving valve or engine cycle. Each frame shows an axial cut and instantaneous streamlines, colored by the selected field. The slow replay steps through saved states without synthesizing the flow between them.</p>
+        <p>My 4 mm reference archive jumps from 0 to 30.51 ms. For this sequence I used a single 3 mm RNG k–ε run with the same geometry and pressures. Its injector turbulence length scale was 0.1 mm, compared with 3 mm in the reference run. I matched all 46 fields to the solver log, mesh counts and boundary fluxes. The first nonzero field is at 1.000 ms, so the initial jet front within that millisecond is unresolved.</p>
+        <p>The outlet first stays within 0.1% of its final ten-sample mean at 26.001 ms. That threshold describes outlet flow only. Local flow and temperature can keep changing. The two inlet rates need not sum to the outlet rate during startup because mass can accumulate in the domain.</p>
+      </details>
+      <div id="cut" hidden>
+        <figure class="viewer" aria-label="Interactive intake runner cross-section">
+          <div class="toolbar">
+            <div class="toggle" role="group" aria-label="Injection condition">
+              <button data-run="off" aria-pressed="false">No injection</button>
+              <button data-run="on" aria-pressed="true">50 psig</button>
+            </div>
+            <div class="toggle" role="group" aria-label="Flow variable">
+              <button data-field="speed" aria-pressed="true">Speed</button>
+              <button data-field="pressure" aria-pressed="false">Static pressure</button>
+            </div>
+          </div>
+          <div class="field">
+            <img id="section" src="assets/img/intake/on-speed.png" width="1960" height="736" alt="Air speed in the intake runner with injection. The jet spreads and slows downstream.">
+            <span class="flow-label">Ambient air ↘</span>
+            <span class="nozzle-label">Nozzle</span>
+            <span class="exit-label">Outlet →</span>
+            <span class="marker" aria-hidden="true"></span>
+            <input id="probe" type="range" min="0" max="82.5" step="0.5" value="20" aria-label="Probe distance downstream of the nozzle tip in millimeters">
+          </div>
+          <div class="instruments">
+            <div class="scale">
+              <div class="micro" id="scale-unit">Speed · m/s</div>
+              <div class="ramp"></div><div class="ticks"></div>
+            </div>
+            <div class="readout">
+              <label for="probe" class="micro">Drag the probe <span>↔</span></label>
+              <output for="probe" id="sample"></output>
+            </div>
+          </div>
+        </figure>
+        <div class="caption">
+          <span>CONVERGE CFD · The probe reads local values near the runner axis. Distance starts at the nozzle tip.</span>
+          <span id="frame"></span>
+        </div>
+      </div>
+    </section>
+    <section class="chapter" id="entrainment">
       <div class="text">
-        <p class="tag">01 <span>/</span> Mass balance</p>
+        <p class="tag">03 <span>/</span> Air entrainment</p>
         <h2>Where the extra air came from</h2>
-        <p>With injection on, the runner drew in an extra 5.97 g/s of ambient air. That exceeded the 4.76 g/s supplied by the nozzle itself.</p>
-        <p class="note">I compared the last ten samples at each boundary in the 4 mm RNG k–ε runs. In each run, the mean inlet and outlet flows agree within 0.002 g/s.</p>
+        <p>The jet supplied <strong id="jet-rate"></strong>. At the same outlet pressure, the runner drew in another <strong id="air-rate"></strong> from the room. That second contribution accounted for <strong id="air-share"></strong> of the additional inlet flow.</p>
+        <p class="note">The jet transfers momentum to surrounding air. The two inlet readings show how much extra air entered the model. They don’t measure engine power.</p>
+        <details>
+          <summary>Check the mass balance</summary>
+          <table class="audit">
+            <caption>Mean mass flow in g/s</caption>
+            <thead><tr><th scope="col">Boundary</th><th scope="col">Off</th><th scope="col">50 psig</th></tr></thead>
+            <tbody id="boundaries"></tbody>
+          </table>
+          <p id="ratio-calculation" class="formula"></p>
+          <p>Each value is the mean of the final ten samples in a 4 mm RNG k–ε run. I count inflow as positive. The inlet sum and outlet differ by less than 0.002 g/s in each run.</p>
+        </details>
       </div>
       <figure class="balance">
         <figcaption>Outlet mass flow <span>CFD · 50 psig vs. no injection</span></figcaption>
         <div class="headline"><strong id="gain">+17.72%</strong><span id="outlets">60.56 → 71.29 g/s</span></div>
-        <div class="gain-label">Additional inlet flow <b id="extra"></b></div>
-        <div class="split" aria-hidden="true"><div id="ambient"></div><div id="supply"></div></div>
-        <div class="sources">
-          <div><span>Extra ambient air</span><strong id="air"></strong></div>
-          <div><span>Injected air</span><strong id="jet"></strong></div>
+        <div class="toggle" role="group" aria-label="Mass balance basis">
+          <button data-basis="extra" aria-pressed="true">Extra air</button>
+          <button data-basis="total" aria-pressed="false">All inlet air</button>
         </div>
+        <div class="inlet-chart">
+          <div class="supply-list">
+            <span><span id="air-label">Extra ambient</span><b id="air"></b></span>
+            <span>Injected<b id="jet"></b></span>
+          </div>
+          <svg id="streams" aria-hidden="true" viewBox="0 0 300 170" preserveAspectRatio="none">
+            <path id="ambient-band" fill="var(--sea)"></path>
+            <path id="jet-band" fill="var(--blue)"></path>
+          </svg>
+          <div class="merged" aria-live="polite"><span id="total-label">Increase</span><b id="extra"></b></div>
+        </div>
+        <div class="source-key"><span>Ambient <b id="ambient"></b></span><span>Injected <b id="supply"></b></span></div>
       </figure>
     </section>
 
-    <section class="chapter">
+    <section class="chapter hardware" id="hardware" aria-labelledby="hardware-heading">
       <div class="text">
-        <p class="tag">02 <span>/</span> Flow bench</p>
-        <h2>How close was the simulation?</h2>
-        <p>The bench recorded a <strong id="bench-gain">20.74%</strong> rise in volume flow. The simulated mass flow gain was <strong id="gap">3.02 percentage points lower</strong>.</p>
-        <p>I tuned the outlet pressure against the no-injection case. The bench and simulation measure different quantities, so this comparison shows the scale of the change.</p>
+        <p class="tag">04 <span>/</span> Hardware &amp; modeling</p>
+        <h2 id="hardware-heading">From bench to model</h2>
+        <p>In 2021, our capstone team tested a compressed air nozzle on a Toyota 2TC cylinder head. A 3D-printed fixture held the nozzle on the intake axis.</p>
+        <figure class="rig">
+          <div>
+            <a href="assets/img/intake/hardware-bench.jpg" target="_blank" rel="noopener" aria-label="Enlarge the flow bench photograph">
+              <img src="assets/img/intake/hardware-bench.jpg" width="1600" height="1200" alt="Clamped Toyota cylinder head with the nozzle, supply line and pressure gauge on the flow bench." loading="lazy" decoding="async">
+            </a>
+            <a href="assets/img/intake/hardware-nozzle.jpg" target="_blank" rel="noopener" aria-label="Enlarge the nozzle fixture photograph">
+              <img src="assets/img/intake/hardware-nozzle.jpg" width="960" height="1280" alt="A brass nozzle aligned with the flared runner entrance by a black fixture." loading="lazy" decoding="async">
+            </a>
+          </div>
+          <figcaption>Flow bench and nozzle fixture from our capstone</figcaption>
+        </figure>
+        <p class="note">The bench measured overall flow. To see how the jet spread and where it accelerated the surrounding air, I needed to look inside the runner.</p>
+      </div>
+      <div class="hardware-model">
+        <p>For my 2022 master’s thesis, I modeled the nozzle and runner in SolidWorks and simulated the flow in CONVERGE. I used a pressure outlet to represent the downstream restriction.</p>
+        <div class="toggle" role="group" aria-label="Geometry reference">
+          <button type="button" aria-pressed="true" aria-controls="hardware-mesh">Solver geometry</button>
+          <button type="button" aria-pressed="false" aria-controls="hardware-drawing">AutoCAD sketch</button>
+        </div>
+        <figure id="hardware-mesh">
+          <a href="assets/img/intake/hardware-profile.svg" target="_blank" rel="noopener" aria-label="Enlarge the solver geometry">
+            <img src="assets/img/intake/hardware-profile.svg" width="1434" height="831" alt="Half section near the inlet. Both the inlet radius and the gap from nozzle tip to inlet measure 3.175 mm." loading="lazy" decoding="async">
+          </a>
+          <figcaption>Inlet detail reconstructed from CONVERGE surface vertices. Dots mark the curved wall profile.</figcaption>
+        </figure>
+        <figure id="hardware-drawing" hidden>
+          <a href="assets/img/intake/hardware-drawing.png" target="_blank" rel="noopener" aria-label="Enlarge the original AutoCAD drawing">
+            <img src="assets/img/intake/hardware-drawing.png" width="1434" height="831" alt="Original AutoCAD sketch calling out a 0.2500 inch radius at the runner entrance." loading="lazy" decoding="async">
+          </a>
+          <figcaption>Original half section from my 2022 thesis defense. Linear dimensions are in inches.</figcaption>
+        </figure>
+        <p class="note">The sketch shows a ¼ in inlet radius with the nozzle tip flush at the entrance. I measured a ⅛ in radius in the archived mesh, with the tip ⅛ in upstream. The bench comparison uses the ¼ in profile.</p>
+      </div>
+      <div class="experiment">
+        <h3>Building the test rig <span>Lab photographs · 2021</span></h3>
+        <div class="experiment-gallery">
+          <figure>
+            <a href="assets/img/intake/experiment-parts.jpg" target="_blank" rel="noopener" aria-label="Enlarge the interchangeable bellmouths">
+              <img src="assets/img/intake/experiment-parts.jpg" alt="Threaded 3D-printed components and separate inlet bells." width="900" height="1600" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Threaded bellmouths let us swap inlet profiles.</figcaption>
+          </figure>
+          <figure>
+            <a href="assets/img/intake/experiment-mount.jpg" target="_blank" rel="noopener" aria-label="Enlarge the bench adapter">
+              <img src="assets/img/intake/experiment-mount.jpg" alt="Clear mounting plate and tube next to the cylinder head." width="1200" height="1600" loading="lazy" decoding="async">
+            </a>
+            <figcaption>The plate and tube connect the cylinder head to the bench.</figcaption>
+          </figure>
+          <figure>
+            <a href="assets/img/intake/experiment-assembly.jpg" target="_blank" rel="noopener" aria-label="Enlarge the assembled injector">
+              <img src="assets/img/intake/experiment-assembly.jpg" alt="Brass nozzle and digital gauge on the assembled fixture." width="960" height="1280" loading="lazy" decoding="async">
+            </a>
+            <figcaption>A digital gauge and quick coupling sit at the supply end.</figcaption>
+          </figure>
+          <figure>
+            <a href="assets/img/intake/experiment-pressure.jpg" target="_blank" rel="noopener" aria-label="Enlarge the clamped test rig">
+              <img src="assets/img/intake/experiment-pressure.jpg" alt="An analog gauge and air supply above the clamped test rig." width="4032" height="3024" loading="lazy" decoding="async">
+            </a>
+            <figcaption>In this setup, we monitored supply pressure with an analog gauge.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="bench">
+      <div class="text">
+        <p class="tag">05 <span>/</span> Inlet geometry</p>
+        <h2>Which inlet flowed more?</h2>
+        <p>With the nozzle closed, the ¾ in bell profile passed slightly more air at both inlet diameters. At 50 psi, the ¼ in profile took the lead.</p>
+        <p class="note">All four pairs used 0.400 in valve lift. The recorded temperatures varied and the worksheet gives no repeatability estimate. I’d repeat each pair at a controlled pressure drop before choosing a profile.</p>
+        <details>
+          <summary>How I paired the readings</summary>
+          <p>The experiment worksheet lists flow in CFM. I paired 0 and 50 psi rows with the same inlet diameter, bell profile and valve lift. I excluded the separate 48 psi run. The bell labels come directly from the worksheet.</p>
+          <p id="pair-sources"></p>
+        </details>
+      </div>
+      <figure class="bench-chart">
+        <div class="chart-head">
+          <figcaption>Flow bench <span>CFM</span></figcaption>
+          <div class="toggle" role="group" aria-label="Bench comparison">
+            <button data-bench="difference" aria-pressed="true">Difference</button>
+            <button data-bench="readings" aria-pressed="false">Readings</button>
+          </div>
+        </div>
+        <div id="differences">
+          <p class="difference-title">¼ in profile minus ¾ in profile</p>
+          <div class="difference-key"><span>← ¾ in leads</span><span>¼ in leads →</span></div>
+          <div id="pair-chart"></div>
+          <div class="difference-scale" aria-hidden="true"><span>−5</span><span>0</span><span>+5</span></div>
+        </div>
+        <div id="readings" hidden>
+          <table>
+            <caption>Paired volume flow in CFM</caption>
+            <thead><tr><th scope="col">Inlet</th><th scope="col">Bell</th><th scope="col">Off</th><th scope="col">50 psi</th><th scope="col">Gain</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="note" id="pair-note"></p>
+      </figure>
+    </section>
+    <section class="chapter" id="validation">
+      <div class="text">
+        <p class="tag">06 <span>/</span> Model checks</p>
+        <h2>What did the bench confirm?</h2>
+        <p>The 1.3 in inlet with a ¼ in bell showed a <strong id="bench-gain">20.74%</strong> rise in volume flow. The simulated mass flow gain was <strong id="gap">3.02 percentage points lower</strong>.</p>
+        <p>Both gains point in the same direction. The quantities and inlet geometries differ, and I calibrated outlet pressure using baseline flow. This comparison cannot establish predictive accuracy.</p>
         <details>
           <summary>Why the thesis reports 17.18%</summary>
           <p>With a 1.3 in inlet, ¼ in bell profile and 0.400 in valve lift, the bench readings were <span id="cfm"></span>. The worksheet behind Table 4.3 divided the change by the final reading. Here I use the initial reading for both comparisons.</p>
@@ -105,9 +258,9 @@
       </figure>
     </section>
 
-    <section class="chapter cases">
+    <section class="chapter cases" id="sensitivity">
       <div class="text">
-        <p class="tag">03 <span>/</span> Sensitivity</p>
+        <p class="tag">Sensitivity</p>
         <h2>What changed across runs?</h2>
         <p id="comparison"></p>
         <p class="note" id="limits"></p>
@@ -127,10 +280,62 @@
         </figure>
       </div>
     </section>
+    <section class="chapter" id="feasibility">
+      <div class="text">
+        <p class="tag">07 <span>/</span> Feasibility</p>
+        <h2>How long could the air supply last?</h2>
+        <p>Our capstone team sized a supply for a 20-second burst. Here I revisit that question using the simulated nozzle flow of <span id="single-flow"></span> per injector.</p>
+        <p class="note">This is an ideal-gas estimate for four injectors. A real tank cools during discharge. Regulator losses, real-gas effects and pulsed flow would change the result.</p>
+        <details>
+          <summary>Assumptions and equations</summary>
+          <p>The 2021 team report (Tables 8–9) supplies the two volume estimates, a 3,000 to 100 psig storage window and a four-cylinder scenario. The 2022 CFD case supplies the flow for one open nozzle at 50 psig. These are separate studies.</p>
+          <p>At 6,000 rpm a four-stroke cycle takes 20 ms. The proposed valve timing gives 5 ms fully open plus half of 2.8 ms for opening and closing. That produces a 32% equivalent duty cycle. I assume the same open flow in each pulse.</p>
+          <p>For an isothermal ideal gas, usable mass is V(p₁ − p₂)/(RT). Divide by the combined average injector flow to get duration. I use the lab reference of 294.261 K and R = 287.05 J/(kg·K).</p>
+          <p>For ideal refill work, I integrate reversible isothermal compression from ambient pressure p₀ to the changing tank pressure p. The result is V[p ln(p/p₀) − p] evaluated from the refill starting pressure to p₁. Pressures are absolute, with p₀ = 101.325 kPa.</p>
+          <p>The 20-second burst starts with a full tank. After drawing mass m, the refill starts at p₁ − mRT/V. For the full storage range it starts at p₂. Actual compressor electricity and net power were not measured.</p>
+          <p class="references"><a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/equation-of-state/" target="_blank" rel="noopener">Gas law ↗</a><a href="https://www.nist.gov/pml/owm/metric-si/unit-conversion/pressure-and-gas-flow-unit-conversions" target="_blank" rel="noopener">Unit conversions ↗</a><a href="https://skoge.folk.ntnu.no/book-cep/sample/bok_English_all1_final.pdf#page=162" target="_blank" rel="noopener">Compression work ↗</a></p>
+        </details>
+      </div>
+      <figure class="estimate">
+        <figcaption>Theoretical estimate <span>Four injectors · fixed open flow</span></figcaption>
+        <div class="setting"><span>Tank volume</span><div class="toggle" role="group" aria-label="Tank volume">
+          <button data-volume="0" aria-pressed="true">3.35 L</button><button data-volume="1" aria-pressed="false">10.46 L</button>
+        </div></div>
+        <div class="setting"><span>Injection</span><div class="toggle" role="group" aria-label="Injection duty cycle">
+          <button data-duty="full" aria-pressed="true">Continuous</button><button data-duty="timed" aria-pressed="false">32% duty</button>
+        </div></div>
+        <div class="estimate-main" aria-live="polite">
+          <strong id="runtime"></strong><span>Estimated duration</span>
+        </div>
+        <dl class="metrics">
+          <div><dt>Usable air</dt><dd id="stored-air"></dd></div>
+          <div><dt>Air used in 20 s</dt><dd id="demand"></dd></div>
+          <div><dt>20 s refill work</dt><dd id="refill"></dd></div>
+        </dl>
+        <p class="note" id="calc-caption"></p>
+      </figure>
+      <div class="next-test">
+        <h3>What I’d test next</h3>
+        <p>First, vary the nozzle position and bore at a fixed pressure drop. Measure the ambient and injected flows separately. Then sweep supply pressure and compare extra ambient flow per gram injected.</p>
+        <p>On a dynamometer, I’d compare brake work, fuel use and the energy to refill the tank over the same duty cycle. A larger airflow gain alone wouldn’t justify adding the compressor and storage hardware.</p>
+      </div>
+    </section>
 
+    <section class="chapter" id="related">
+      <div class="text">
+        <p class="tag">08 <span>/</span> Related work</p>
+        <h2>From the bench to the vehicle</h2>
+        <p>The next step for an intake like this would be to control the injection, measure the response and evaluate the trade-offs on a vehicle. These projects show how I tackle each part of that work.</p>
+      </div>
+      <div class="related-work">
+        <a href="index.html?mode=chp#e8kw"><span><b>8 kW engine controls</b>Trace a throttle request from battery state of charge to the engine ECU.</span><i aria-hidden="true">↗</i></a>
+        <a href="index.html?mode=chp#daq"><span><b>Data acquisition</b>Follow a sensor signal through my amplifiers to synchronized Dewesoft recordings.</span><i aria-hidden="true">↗</i></a>
+        <a href="index.html?mode=motorsport#aero-lab"><span><b>C7 active aerodynamics</b>Explore how front and rear settings change simulated aerodynamic loads.</span><i aria-hidden="true">↗</i></a>
+      </div>
+    </section>
     <section class="chapter methods">
       <div class="text">
-        <p class="tag">04 <span>/</span> Research record</p>
+        <p class="tag">Research record</p>
         <h2>Model and sources</h2>
         <p>This was a flow study of a simplified intake. Engine power, fuel economy and the energy needed to compress the air were outside its scope.</p>
         <a class="paper" href="https://scholarship.miami.edu/esploro/outputs/graduate/Compressed-Air-Injection-on-IC-Engine/991031755519302976?institution=01UOML_INST" target="_blank" rel="noopener">Read the original thesis ↗</a>
@@ -145,9 +350,11 @@
         </details>
         <details>
           <summary>How I rebuilt the figures</summary>
-          <p>I intersected the final 3D meshes with a plane 0.03 mm off the axis. Each cell retains its speed magnitude or absolute static pressure. Color intervals vary to show both the jet and the surrounding flow. The scale stays fixed between runs for each variable.</p>
+          <p>For the axial view I intersected the final 3D meshes with a plane 0.03 mm off the axis. Each cell retains its speed magnitude or absolute static pressure. Color intervals vary to show both the jet and the surrounding flow. The scale stays fixed between runs for each variable.</p>
+          <p>The 3D view uses the archived wall triangles and 16 transverse cuts through each of the two final solutions. I traced streamlines through the interpolated velocity field. The moving markers follow a frozen field in slow motion. Line counts do not represent mass fractions.</p>
+          <p>As a check on the exported slices, I integrated density times axial velocity over each sampled cross section. All 32 estimates were within 1% of the corresponding final outlet flux. This checks the sampling procedure. It does not measure agreement with the bench.</p>
           <p>The flow traces use boundary 4. I calculated inlet flows from the signed flux at boundaries 2 and 5. The reported means use the final ten saved samples of each run, with no time weighting.</p>
-          <p>This reanalysis uses the archived fields and the matched flow bench readings. The original thesis remains available in the university collection.</p>
+          <p>I revisited my 2022 results using the archived solutions and bench worksheet. The inlet breakdown, four-pair comparison and storage calculator are part of this later analysis. The university collection preserves the original thesis.</p>
         </details>
       </div>
     </section>
